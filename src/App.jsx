@@ -6,16 +6,39 @@ import GroupCard from './groups/group-card'
 import { Link } from 'react-router';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const initialState = {
+    searchText: '',
+    selectedGroup: undefined
+  }
 
-  const groupList = ["Best Group", "Stupid Group", "Normal Group", "Most Stupid Group", "Biggest Grouop"];
+  const [state, setState] = useState(initialState);
+
+  const groupList = [{ id: 1, name: "Best Group" },
+  { id: 2, name: "Stupid Group" },
+  { id: 3, name: "Normal Group" },
+  { id: 4, name: "Most Stupid Group" },
+  { id: 5, name: "Biggest Grouop" }];
 
   return (
     <>
+      <input type='text'
+        onChange={({ target: { value } }) => setState({ ...state, searchText: value })} />
       <Link to="/counter">Go to counter</Link>
+      <br/>
+      <Link to="/use-effect-demo">Go to useEffect demo</Link>
+      <br/>
       {
-        groupList.map((group) => {
-          return <GroupCard name={group} />
+        groupList.map(({name, id}) => {
+          // return group.includes(state.searchText) ?
+          //   <GroupCard name={group} /> :
+          //   undefined
+          return name.includes(state.searchText) &&
+            <GroupCard
+              key={id}
+              name={name}
+              id={id}
+              onCardClick={(id) => setState({ ...state, selectedGroup: id })}
+              isSelected={state.selectedGroup === id} />
         })
       }
     </>

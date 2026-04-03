@@ -1,7 +1,8 @@
-function GroupCard(props){
+function GroupCard({isSelected, onCardClick, name, id}){
     return(
-        <div>
-            <h1>Group Name: {props.name}</h1>
+        <div className={isSelected && "group-card-selected"}
+        onClick={() => onCardClick(id)}>
+            <h1>Group Name: {name}</h1>
             <p>Description: Not that best</p>
         </div>
     )
