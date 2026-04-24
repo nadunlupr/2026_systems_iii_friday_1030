@@ -4,6 +4,8 @@ import viteLogo from '/vite.svg'
 import './App.css'
 import GroupCard from './groups/group-card'
 import { Link } from 'react-router';
+import TopLayout from './nav-bar/TopLayout'
+import UserProvider from './context-provider/UserProvider'
 
 function App() {
   const initialState = {
@@ -19,16 +21,24 @@ function App() {
   { id: 4, name: "Most Stupid Group" },
   { id: 5, name: "Biggest Grouop" }];
 
+  const user = {
+    username: 'Ned'
+  }
+
   return (
     <>
+      <UserProvider user={user}>
+        <TopLayout />
+      </UserProvider>
+      
       <input type='text'
         onChange={({ target: { value } }) => setState({ ...state, searchText: value })} />
       <Link to="/counter">Go to counter</Link>
-      <br/>
+      <br />
       <Link to="/use-effect-demo">Go to useEffect demo</Link>
-      <br/>
+      <br />
       {
-        groupList.map(({name, id}) => {
+        groupList.map(({ name, id }) => {
           // return group.includes(state.searchText) ?
           //   <GroupCard name={group} /> :
           //   undefined
