@@ -37,6 +37,8 @@ function App() {
       <br />
       <Link to="/use-effect-demo">Go to useEffect demo</Link>
       <br />
+      <Link to="/store-counter">Go to store counter</Link>
+      <br />
       {
         groupList.map(({ name, id }) => {
           // return group.includes(state.searchText) ?
